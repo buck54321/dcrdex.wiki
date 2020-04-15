@@ -1,9 +1,16 @@
+## Simnet Harnesses
+
 ### Start the DCR and BTC simnet harnesses used by both server (dcrdex) and client (dexc)
 
-From the source repository root:
+From the source repository root, run each command in a separate terminal:
 
+DCR harness terminal
 ```sh
 ./dex/testing/dcr/harness.sh
+```
+
+BTC harness terminal
+```sh
 ./dex/testing/btc/harness.sh
 ```
 
@@ -15,7 +22,7 @@ When done with a harness, use `./quit` to shutdown all the processes and tmux se
 
 ### Automatic mining
 
-For convenience, the harnesses may continually mine blocks with the `watch` command. For Bitcoin:
+For convenience, the harnesses may continually mine blocks with the `watch` command. To generate a new Bitcoin block every 5 seconds:
 
 ```sh
 ~  dextest  btc  harness-ctl  $ watch -n 5 ./mine-alpha 1
@@ -26,6 +33,8 @@ Decred is similar, but under the `dcr` folder:
 ```sh
 ~  dextest  dcr  harness-ctl  $  watch -n 5 ./mine-alpha 1
 ```
+
+## Server (`dcrdex`) Setup
 
 ### Configure dcrdex markets for simnet
 
@@ -86,6 +95,7 @@ create database dcrdex_simnet owner dcrdex;
   regfeeconfirms=1 --pgdbname=dcrdex_simnet
 ```
 
+## Client (`dexc`) Setup
 
 ### The wallet config files for dexc
 
