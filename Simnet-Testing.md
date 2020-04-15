@@ -1,15 +1,33 @@
+# DEX Simnet Testing
+
+- [Simnet Harnesses](#simnet-harnesses)
+  - [Start the DCR and BTC simnet harnesses](#start-the-dcr-and-btc-simnet-harnesses)
+  - [Automatic mining](#automatic-mining)
+- [Server (`dcrdex`) Setup](#server-dcrdex-setup)
+  - [Configure dcrdex markets for simnet](#configure-dcrdex-markets-for-simnet)
+  - [Prepare the PostgreSQL DB](#prepare-the-postgresql-db)
+  - [Start dcrdex](#start-dcrdex)
+- [Client (`dexc`) Setup](#client-dexc-setup)
+  - [The wallet config files for dexc](#the-wallet-config-files-for-dexc)
+  - [Start `dexc`](#start-dexc)
+  - [Setup the client's via the browser interface](#setup-the-clients-via-the-browser-interface)
+
 ## Simnet Harnesses
 
-### Start the DCR and BTC simnet harnesses used by both server (dcrdex) and client (dexc)
+### Start the DCR and BTC simnet harnesses
+
+The harness are used by both server (dcrdex) and client (dexc).
 
 From the source repository root, run each command in a separate terminal:
 
 DCR harness terminal
+
 ```sh
 ./dex/testing/dcr/harness.sh
 ```
 
 BTC harness terminal
+
 ```sh
 ./dex/testing/btc/harness.sh
 ```
@@ -79,8 +97,9 @@ For the DCR config file, this might be similar to `~/dextest/dcr/alpha/w-alpha.c
 
 For the BTC config file, this could be `~/dextest/btc/harness-ctl/alpha.conf`.
 
+### Prepare the PostgreSQL DB
 
-### Wipe any old PostgreSQL DB and create a new simnet PostgreSQL DB
+Wipe any old PostgreSQL DB, and create a new simnet PostgreSQL DB:
 
 ```sql
 DROP DATABASE dcrdex_simnet;
@@ -90,6 +109,8 @@ CREATE DATABASE dcrdex_simnet OWNER dcrdex;
 If necessary, first create the `dcrdex` PostgreSQL user with `CREATE USER dcrdex;`
 
 ### Start dcrdex
+
+Start `dcrdex` for simnet, with trace-level logging, a `regfeexpub` corresponding to a simnet wallet, 1 registration fee confirmation required, and the `dcrdex_simnet` PostgreSQL database created [above](#prepare-the-postgresql-db):
 
 ```sh
 ./dcrdex -d trace --simnet --regfeexpub \
@@ -102,15 +123,16 @@ If necessary, first create the `dcrdex` PostgreSQL user with `CREATE USER dcrdex
 ### The wallet config files for dexc
 
 Bitcoin:
+
 - Config file: `~/dextest/btc/harness-ctl/alpha.conf` (also applies the gamma wallet process), but you might want to create `~/.dexc/btc-simnet-w.conf` file.
 - Account/wallet: "gamma"
 - Wallet password: "abc"
 
 Decred:
+
 - Config file: `~/dextest/dcr/alpha/w-alpha.conf`, but you might want to create `~/.dexc/dcr-simnet-w.conf`.
 - Account: default
 - Wallet password: 123
-
 
 ### Start `dexc`
 
@@ -128,16 +150,16 @@ Start `dexc` with the web UI and RPC server in simnet mode and trace level loggi
 
 ### Setup the client's via the browser interface
 
-Open in browser http://127.0.0.1:5758/, and be sure JavaScript is enabled. This should redirect to http://127.0.0.1:5758/register.
+Open in browser <http://127.0.0.1:5758/>, and be sure JavaScript is enabled. This should redirect to <http://127.0.0.1:5758/register.>
 
 1. Setup the app pass.
 2. Configure the DCR wallet (default, 123, /home/jon/dextest/dcr/alpha/w-alpha.conf, app pass from 1.).
 3. Pay fee (type in app pass to authorize payment from DCR wallet).
-4. If auto-mining is not setup, mine a few blocks on Decred simnet. How many depends on the `regfeeconfims` setting used with `dcrdex.
+4. If auto-mining is not setup, mine a few blocks on Decred simnet. How many depends on the `regfeeconfirms` setting used with `dcrdex.
 
-```
- ~  dextest  dcr  harness-ctl  $  ./mine-alpha 4
-```
+   ```none
+   ~  dextest  dcr  harness-ctl  $  ./mine-alpha 4
+   ```
 
 5. Place a couple orders that match.
 6. If needed, mine a few blocks on each chain. And another few on each chain. How many depends on the `"swapConf"` values in markets.json.
