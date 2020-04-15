@@ -83,9 +83,11 @@ For the BTC config file, this could be `~/dextest/btc/harness-ctl/alpha.conf`.
 ### Wipe any old PostgreSQL DB and create a new simnet PostgreSQL DB
 
 ```sql
-drop database dcrdex_simnet;
-create database dcrdex_simnet owner dcrdex;
+DROP DATABASE dcrdex_simnet;
+CREATE DATABASE dcrdex_simnet OWNER dcrdex;
 ```
+
+If necessary, first create the `dcrdex` PostgreSQL user with `CREATE USER dcrdex;`
 
 ### Start dcrdex
 
