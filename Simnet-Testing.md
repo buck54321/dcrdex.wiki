@@ -145,7 +145,7 @@ rm ~/.dexc/simnet/dexc.db ~/.dexc/simnet/backup/dexc.db
 Start `dexc` with the web UI and RPC server in simnet mode and trace level logging:
 
 ```sh
-./dexc --simnet --notui --web --rpc --log=trace
+./dexc --simnet --rpc --log=trace
 ```
 
 ### Setup the client's via the browser interface
