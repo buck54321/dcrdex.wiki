@@ -43,13 +43,13 @@ When done with a harness, use `./quit` to shutdown all the processes and tmux se
 For convenience, the harnesses may continually mine blocks with the `watch` command. To generate a new Bitcoin block every 5 seconds:
 
 ```sh
-~  dextest  btc  harness-ctl  $ watch -n 5 ./mine-alpha 1
+~  dextest  btc  harness-ctl  $  watch -n 25 ./mine-alpha 1
 ```
 
 Decred is similar, but under the `dcr` folder:
 
 ```sh
-~  dextest  dcr  harness-ctl  $  watch -n 5 ./mine-alpha 1
+~  dextest  dcr  harness-ctl  $  watch -n 30 ./mine-alpha 1
 ```
 
 ## Server (`dcrdex`) Setup
