@@ -1,5 +1,3 @@
-# DEX Simnet Testing
-
 - [Simnet Harnesses](#simnet-harnesses)
   - [Start the DCR and BTC simnet harnesses](#start-the-dcr-and-btc-simnet-harnesses)
   - [Automatic mining](#automatic-mining)
@@ -150,12 +148,14 @@ Start `dexc` with the web UI and RPC server in simnet mode and trace level loggi
 
 ### Setup the client's via the browser interface
 
-Open in browser <http://127.0.0.1:5758/>, and be sure JavaScript is enabled. This should redirect to <http://127.0.0.1:5758/register.>
+In a browser, navigate to <http://127.0.0.1:5758/>, and be sure JavaScript is
+enabled. This should redirect to <http://127.0.0.1:5758/register.>
 
 1. Setup the app pass.
 2. Configure the DCR wallet (default, 123, /home/jon/dextest/dcr/alpha/w-alpha.conf, app pass from 1.).
-3. Pay fee (type in app pass to authorize payment from DCR wallet).
-4. If auto-mining is not setup, mine a few blocks on Decred simnet. How many depends on the `regfeeconfirms` setting used with `dcrdex.
+3. In the next step, specify the server URL `http://localhost:7232`. Upload the TLS certificate from `~/.dcrdex/rpc.cert`.
+4. Pay fee (type in app pass to authorize payment from DCR wallet).
+5. If auto-mining is not setup, mine a few blocks on Decred simnet. How many depends on the `regfeeconfirms` setting used with `dcrdex.
 
    ```none
    ~  dextest  dcr  harness-ctl  $  ./mine-alpha 4
