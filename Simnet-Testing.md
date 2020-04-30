@@ -244,7 +244,7 @@ $   ./dexcctl -u u -P p preregister "http://127.0.0.1:7232" ~/.dcrdex/rpc.cer
 }
 ```
 
-Note that the fee is in atoms, the smallest unit of value in DECRED, where 1 DCR == 1e8 atoms.
+Note that the fee is in atoms, the smallest unit of value in Decred, where 1 DCR == 1e8 atoms.
 
 If the fee is acceptable, use the `register` command to pay the fee:
 
