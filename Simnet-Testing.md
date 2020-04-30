@@ -8,7 +8,8 @@
 - [Client (`dexc`) Setup](#client-dexc-setup)
   - [The wallet config files for dexc](#the-wallet-config-files-for-dexc)
   - [Start `dexc`](#start-dexc)
-  - [Setup the client's via the browser interface](#setup-the-clients-via-the-browser-interface)
+  - [Setup the client via the browser interface](#setup-the-client-via-the-browser-interface)
+  - [Setup the client via dexcctl](#setup-the-client-via-dexcctl)
 
 ## Simnet Harnesses
 
