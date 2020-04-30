@@ -146,7 +146,9 @@ Start `dexc` with the web UI and RPC server in simnet mode and trace level loggi
 ./dexc --simnet --rpc --log=trace
 ```
 
-### Setup the client's via the browser interface
+The client can be configured [via the browser interface](#setup-the-client-via-the-browser-interface) or with dexcctl on the command line.
+
+### Setup the client via the browser interface
 
 In a browser, navigate to <http://127.0.0.1:5758/>, and be sure JavaScript is
 enabled. This should redirect to <http://127.0.0.1:5758/register.>
@@ -163,3 +165,106 @@ enabled. This should redirect to <http://127.0.0.1:5758/register.>
 
 5. Place a couple orders that match.
 6. If needed, mine a few blocks on each chain. And another few on each chain. How many depends on the `"swapConf"` values in markets.json.
+
+### Setup the client via dexcctl
+
+If this is the first time starting `dexc`, the application must be initialized with a new "app password".
+For example, initializing with the password "asdf":
+
+```none
+$   ./dexcctl -u u -P p init
+Set new app password:  <asdf>
+app initialized
+```
+
+Setting up a Decred wallet (DCR coin ID is 42):
+
+```none
+$   ./dexcctl -u u -P p newwallet 42 default ~/dextest/dcr/alpha/w-alpha.conf
+App password:       <asdf>
+Wallet password:    <123>
+dcr wallet created and unlocked
+```
+
+The `dexc` console should log something similar to the following:
+
+```none
+[INF] CORE: Created dcr wallet. Account "default" balance available = 5227016557638 / locked = 0, Deposit address = SsfWraUBDUtU2dKAhBAYcb8HVTEupAnj9ta
+[INF] CORE: Connected to and unlocked dcr wallet. Account "default" balance available = 5227016557638 / locked = 0, Deposit address = SsfWraUBDUtU2dKAhBAYcb8HVTEupAnj9ta
+```
+
+Setting up a Bitcoin wallet (BT coin ID is 0):
+
+```none
+$   ./dexcctl -u u -P p newwallet 0 "gamma" ~/dextest/btc/harness-ctl/alpha.conf
+App password:      <asdf>
+Wallet password:   <abc>
+btc wallet created and unlocked
+```
+
+Note that Bitcoin's coin ID is always 0, even on testnet and simnet. Do not use coin ID 1 for BTC testnet.
+
+Now both Decred and Bitcoin wallets are available. Query their status with the `wallets` command:
+
+```none
+$   ./dexcctl -u u -P p wallets
+[
+  {
+    "symbol": "dcr",
+    "assetID": 42,
+    "open": true,
+    "running": true,
+    "updated": 0,
+    "balance": 5227016557638,
+    "address": "SsfWraUBDUtU2dKAhBAYcb8HVTEupAnj9ta",
+    "feerate": 10,
+    "units": "atoms"
+  },
+  {
+    "symbol": "btc",
+    "assetID": 0,
+    "open": true,
+    "running": true,
+    "updated": 0,
+    "balance": 8400000000,
+    "address": "mig9X7iDprqwnDMR6FyakQpdJo18u7PCLq",
+    "feerate": 2,
+    "units": "Satoshis"
+  }
+]
+```
+
+Now that a Decred wallet is configured, you can register with a DEX server.  First query for the registration fee with the `preregister` command:
+
+```none
+$   ./dexcctl -u u -P p preregister "http://127.0.0.1:7232" ~/.dcrdex/rpc.cert 
+{
+  "fee": 100000000
+}
+```
+
+Note that the fee is in atoms, the smallest unit of value in DECRED, where 1 DCR == 1e8 atoms.
+
+If the fee is acceptable, use the `register` command to pay the fee:
+
+```none
+$   ./dexcctl -u u -P p register "http://127.0.0.1:7232" 100000000 ~/.dcrdex/rpc.cert 
+App password:    <asdf>
+the DEX fee of 100000000 has been paid
+```
+
+After the required number of confirmations, the newly created account will be able to trade on that DEX server.
+During this process, `dexc` should log messages similar to the following:
+
+```none
+[INF] CORE: Connected to DEX http://127.0.0.1:7232 and listening for messages.
+[INF] CORE: Attempting registration fee payment for SsfWraUBDUtU2dKAhBAYcb8HVTEupAnj9ta of 100000000 units of dcr
+[DBG] CORE[dcr]: 1 signature cycles to converge on fees for tx 4992afa0eaa92bfe82f977466c28fa9cc944c32f43ddad8d7e8c8329e62daa2f
+[INF] CORE: notify: |SUCCESS| (fee payment) Fee paid - Waiting for 1 confirmations before trading at http://127.0.0.1:7232
+...
+[TRC] CORE: processing tip change for dcr
+[DBG] CORE: Registration fee txn 326661613264653632393833386337653864616464643433326663333434633939636661323836633436373766393832666532626139656161306166393234393030303030303030 now has 1 confirmations.
+[INF] CORE: Notifying dex http://127.0.0.1:7232 of fee payment.
+[DBG] CORE: authenticated connection to http://127.0.0.1:7232
+[INF] CORE: notify: |SUCCESS| (fee payment) Account registered - You may now trade at http://127.0.0.1:7232
+```
