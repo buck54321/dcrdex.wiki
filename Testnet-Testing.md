@@ -103,8 +103,8 @@ specified, the certificate is typically located at `~/.dcrwallet/rpc.cert`.
 
 ## Get the Testnet Server TLS Certificate
 
-There is a decred testnet server at https://ssgen.io:7232. As part of the
-registration process, you'll need to supply the TLS certificate to the client.
+There is a decred testnet server at https://dex-test.ssgen.io:7232. As part of
+the registration process, you'll need to supply the TLS certificate to the client.
 The certificate can found [here](files/dex-test.ssgen.io.cert).
 
 ## Start the Client
@@ -124,7 +124,7 @@ Start `dexc` with the web UI and RPC server in testnet mode and trace level logg
 ### Register the Client
 
 In a browser, navigate to <http://127.0.0.1:5758/>, and be sure JavaScript is
-enabled. This should redirect to <http://127.0.0.1:5758/register.>
+enabled. This should redirect to <http://127.0.0.1:5758/register>.
 
 1. Setup the app pass.
 2. Configure the DCR wallet with the file path to *dcr_testnet.conf* created above.
