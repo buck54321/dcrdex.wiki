@@ -51,6 +51,8 @@ Decred is similar, but under the `dcr` folder:
 ~  dextest  dcr  harness-ctl  $  watch -n 30 ./mine-alpha 1
 ```
 
+**WARNING**: Decred's harness can't mine indefinitely so stop the watch when you have completed your current test.  The harness config has a ticket buyer, but not enough tickets are purchased on a long enough time line because automatic buying is not allowed before price change.  This needs tweaking.
+
 ## Server (`dcrdex`) Setup
 
 ### Configure dcrdex markets for simnet
