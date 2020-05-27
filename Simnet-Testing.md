@@ -237,10 +237,10 @@ $   ./dexcctl -u u -P p wallets
 ]
 ```
 
-Now that a Decred wallet is configured, you can register with a DEX server.  First query for the registration fee with the `preregister` command:
+Now that a Decred wallet is configured, you can register with a DEX server.  First query for the registration fee with the `getfee` command:
 
 ```none
-$   ./dexcctl -u u -P p preregister "http://127.0.0.1:7232" ~/.dcrdex/rpc.cert 
+$   ./dexcctl -u u -P p getfee "http://127.0.0.1:7232" ~/.dcrdex/rpc.cert 
 {
   "fee": 100000000
 }
