@@ -23,7 +23,7 @@ file (recommended, shown), or as a command line argument (adjust commands below
 as needed). You can set `rpcuser` and `rpcpassword` to any value you'd like.
 
 ```
-> bitcoind --testnet
+> bitcoind -testnet -server -debug=rpc
 ```
 
 #### Create the Bitcoin Testnet Wallet
