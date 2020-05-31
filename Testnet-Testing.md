@@ -13,10 +13,10 @@
 #### Run Bitcoin Daemon
 
 The initial release of DEX requires a full Bitcoin node. Bitcoin Core
-(`bitcoind`) is recommended. Pruning is okay for testnet testing, because you
+(`bitcoind` or `bitcoin-qt`) is recommended. Pruning is okay for testnet testing, because you
 won't be running the server, but **if you ever plan to test the server**, you
 will need to run without pruning and with the transaction index built,
-`--txindex`.
+`-txindex`.
 
 Be sure to set the `rpcuser` and `rpcpassword` in your `bitcoind` configuration
 file (recommended, shown), or as a command line argument (adjust commands below
@@ -28,7 +28,7 @@ as needed). You can set `rpcuser` and `rpcpassword` to any value you'd like.
 
 #### Create the Bitcoin Testnet Wallet
 
-To create the wallet, run
+To create a dedicated "dex" wallet, run
 
 ```
 > bitcoin-cli -testnet createwallet dex
@@ -37,8 +37,10 @@ To create the wallet, run
 Encrypt the wallet with a password of your choosing.
 
 ```
-> bitcoin-cli -testnet -rpcwallet=dex encryptwallet mypassword
+>  bitcoin-cli -testnet -rpcwallet=dex encryptwallet mypassword
 ```
+
+Note: Normally prefixing the above command with a space will keep it out of your command line history.
 
 #### Create Bitcoin Wallet Configuration File
 
@@ -105,7 +107,7 @@ specified, the certificate is typically located at `~/.dcrwallet/rpc.cert`.
 
 ## Get the Testnet Server TLS Certificate
 
-There is a decred testnet server at https://dex-test.ssgen.io:7232. As part of
+There is a Decred testnet server at dex-test.ssgen.io:7232. As part of
 the registration process, you'll need to supply the TLS certificate to the client.
 The certificate can found [here](files/dex-test.ssgen.io.cert).
 
