@@ -115,7 +115,7 @@ Start `dcrdex` for simnet, with trace-level logging, a `regfeexpub` correspondin
 
 ```sh
 ./dcrdex -d trace --simnet --regfeexpub \
-  spubVWHTkHRefqHptAnBdNcDJMnT9w7wBPGtyv5Ji6hHsHGGXyLhgq21SakpXmjEAAQFjcwm14bgXGa23ETaskUTxgm4cqi2qbKLkaY1YdCHmtz \
+  spubVWHTkHRefqHpw3qMN2VTWqnT9rMuqDZrbdgxp8QzGBvXCYfdUuk2VKFnsPHE1CBBNSZjrwHTx2LrM9LbXbGH7gb9qLCYc3JUkLW883SeQ2H \
   --regfeeconfirms=1 --pgdbname=dcrdex_simnet
 ```
 
