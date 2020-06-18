@@ -100,6 +100,12 @@ For the BTC config file, this could be `~/dextest/btc/harness-ctl/alpha.conf`.
 
 ### Prepare the PostgreSQL DB
 
+First delete any old swap state files:
+
+```
+rm -rf ~/.dcrdex/data/simnet/swapState*
+```
+
 Wipe any old PostgreSQL DB, and create a new simnet PostgreSQL DB:
 
 ```sql
