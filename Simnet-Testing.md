@@ -75,9 +75,8 @@ Decred is similar, but under the `dcr` folder:
             "network": "simnet",
             "lotSize": 100000000,
             "rateStep": 100000,
-            "feeRate": 10,
+            "maxFeeRate": 26,
             "swapConf": 1,
-            "fundConf": 1,
             "configPath": "/home/dcrd/.dcrd/simnet.conf"
         },
         "BTC_simnet": {
@@ -85,9 +84,8 @@ Decred is similar, but under the `dcr` folder:
             "network": "simnet",
             "lotSize": 100000,
             "rateStep": 100,
-            "feeRate": 100,
+            "maxFeeRate": 122,
             "swapConf": 1,
-            "fundConf": 1,
             "configPath": "/home/bitcoin/.bitcoin/simnet.conf"
         }
     }
