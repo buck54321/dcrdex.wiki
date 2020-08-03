@@ -1,12 +1,14 @@
 - [Prepare Wallets](#prepare-wallets)
   - [Run Bitcoin Daemon](#run-bitcoin-daemon)
   - [Create the Bitcoin Testnet Wallet](#create-the-bitcoin-testnet-wallet)
-  - [Bitcoin DEX Wallet Configuration File](#create-bitcoin-wallet-configuration-file)
+  - [Create a Bitcoin Exchange Wallet Configuration File](#create-a-bitcoin-exchange-wallet-configuration-file)
   - [Run Decred Daemon and Wallet Software](#run-decred-daemon-and-wallet-software)
-  - [Decred Wallet Configuration File](#create-decred-wallet-configuration-file)
+  - [Create a Decred Exchange Wallet Configuration File](#create-a-decred-exchange-wallet-configuration-file)
 - [Get the Testnet Server TLS Certificate](#get-the-testnet-server-tls-certificate)
 - [Start the Client](#start-the-client)
 - [Register the Client](#register-the-client)
+- [Acquire Testnet Funds](#acquire-testnet-funds)
+
 
 ## Prepare Wallets
 
@@ -42,13 +44,29 @@ Encrypt the wallet with a password of your choosing.
 
 Note: Normally prefixing the above command with a space will keep it out of your command line history.
 
-#### Create Bitcoin Wallet Configuration File
+Bitcoin Core will not load the wallet on startup, so I recommend you create 
+a testnet section in your configuration file instructing the wallet to be
+loaded. 
+
+Add to **bitcoin.conf**
+```
+[test]
+
+wallet=
+wallet=dex
+```
+
+If you do not amend **bitcoin.conf**, you will need to `bitcoin-cli -testnet loadwallet dex`
+every time you start `bitcoind`. 
+
+#### Create a Bitcoin Exchange Wallet Configuration File
 
 Create a DEX wallet configuration file with your credentials.
 
 **btc_testnet.conf**
 
 ```
+walletname=dex
 rpcuser=abc
 rpcpassword=def
 rpcport=18332
@@ -87,13 +105,14 @@ the remainder of these instructions, is it assumed this step is complete.
 > dcrctl --testnet --wallet createnewaccount dex
 ```
 
-#### Create Decred Wallet Configuration File
+#### Create a Decred Exchange Wallet Configuration File
 
 Create a DEX wallet configuration file with your credentials.
 
 **dcr_testnet.conf**
 
 ```
+account=dex
 username=abc
 password=def
 rpccert=/path/to/.dcrwallet/rpc.cert
@@ -131,7 +150,7 @@ In a browser, navigate to <http://127.0.0.1:5758/>, and be sure JavaScript is
 enabled. This should redirect to <http://127.0.0.1:5758/register>.
 
 1. Setup the app pass.
-2. Configure the DCR wallet with the file path to *dcr_testnet.conf* created above.
+2. Configure the DCR exchange wallet by loading the settings from the *dcr_testnet.conf* file created above.
 
 <img src="images/testnet-dcr-reg-wallet-form.png" width="350">
 
@@ -141,5 +160,24 @@ enabled. This should redirect to <http://127.0.0.1:5758/register>.
 
 4. Pay fee (type in app pass to authorize payment from DCR wallet).
 5. Wait for the notification indicating that registration is complete. This requires confirmations on your fee payment, and may take some time.
-6. Set up your BTC wallet from the markets view or the wallets view.
-7. Place orders.
+6. Set up your BTC wallet from the markets view or the wallets view. You will load settings from the **btc_testnet.conf** file.
+7. Once you have both wallets created, and your registration fee is confirmed, gather some funds and start trading. 
+
+### Acquire Testnet Funds
+
+#### DCR
+
+Get an address for your Decred testnet account using **dcrctl**.
+
+`dcrctl --testnet --wallet getnewaddress dex`
+
+Take that address to the testnet faucet at https://faucet.decred.org/ and get
+some DCR.
+
+#### BTC
+
+You can generate a deposit address for BTC through the wallets view in the
+client app.
+
+Testnet BTC is hard to come by. If you can't get your hands on any, place an
+order on testnet DEX to sell some DCR for BTC.
